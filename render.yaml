@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: bustrack
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /data/bustrack.db
+    disk:
+      name: bustrack-data
+      mountPath: /data
+      sizeGB: 1
